@@ -44,7 +44,9 @@ You don't need an Anthropic API key. The agent's model calls go through Turnstil
      auto_merge_under_lines: 20   # smaller fixes auto-merge; larger ones tag the culprit
    ```
 
-**Workflow inputs:** `setup`, `node-version`, `python-version`, `runs-on` (for example, a self-hosted runner, which needs Node.js 18 or later on its `PATH`) and `turnstile-url` (default `https://app.withturnstile.com`).
+**Workflow inputs:** `setup`, `node-version`, `python-version`, `runs-on` (for example, a self-hosted runner, which needs Node.js 18 or later on its `PATH`), `turnstile-url` (default `https://app.withturnstile.com`) and `config`.
+
+`config` holds the repo's Turnstile settings, in the same format as `.github/turnstile.yml`, so a repo can keep its settings and this stub in one file. This workflow ignores it; Turnstile reads it from the stub on your default branch.
 
 **Custom setup:** if your dependencies need more than a shell command, put it in `setup` (it runs in bash and can call scripts in your repo), or choose a self-hosted runner with `runs-on`. Turnstile only opens model sessions for this reusable workflow, so a job that uses the Action directly can't get one.
 

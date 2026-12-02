@@ -28,6 +28,13 @@ on:
         description: Turnstile server the run gets its fix session and model access from.
         type: string
         default: https://app.withturnstile.com
+      config:
+        description: >-
+          The repo's Turnstile settings, in the same YAML format as .github/turnstile.yml. Turnstile
+          reads them from the calling workflow file on the default branch, so one file can hold both
+          the fix stub and the settings. This workflow doesn't use the value.
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -87,7 +94,7 @@ jobs:
 
           (async () => {
             if (!Number.isSafeInteger(payload?.attempt_id) || typeof payload?.token !== "string" || !payload.token) {
-              fail("no Turnstile dispatch payload: this workflow only runs from Turnstile's repository_dispatch (known-broken-fix)");
+              fail("no Turnstile dispatch payload: this workflow only runs from Turnstile's repository_dispatch (turnstile-fix or known-broken-fix)");
             }
             if (!/^https?:\/\//.test(server)) fail(`turnstile-url must be an http(s) URL, got "${env.TURNSTILE_URL}"`);
             if (!env.ACTIONS_ID_TOKEN_REQUEST_URL || !env.ACTIONS_ID_TOKEN_REQUEST_TOKEN) {
