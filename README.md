@@ -1,8 +1,9 @@
 # agentic-mq-fix
 
-The fix agent for **Turnstile** (the known-broken gate). When a failure is confirmed broken on your default branch, the Turnstile GitHub App asks this workflow to fix it. A Claude agent runs **in your CI**, on your runner, with your dependencies, and uploads a patch. Turnstile checks the patch and opens the pull request:
-- **Small fixes** (under 20 changed lines by default) get auto-merge, so they merge once `known-broken-gate` passes.
+The fix agent for **Turnstile**. When a failure is confirmed broken on your default branch, the Turnstile GitHub App asks this workflow to fix it. A Claude agent runs **in your CI**, on your runner, with your dependencies, and uploads a patch. Turnstile checks the patch and opens the pull request:
+- **Small fixes** (under 20 changed lines by default) get auto-merge, so they merge once `turnstile` passes.
 - **Larger fixes** stay open, and Turnstile comments tagging the author of the change that broke main.
+- **Non-trivial fixes** Turnstile reverts the PR and tags the author who introduced the break.
 
 The agent focuses on semantic merge conflicts: two changes that each passed CI on their own but break once both are on main.
 
